@@ -907,70 +907,202 @@ function Home({ setPage }) {
 /* ============================================================
    TRY CALMCALL — fully interactive phone demo
    ============================================================ */
-const DEMO_TABS = [
-  { id: "home", label: "Home", icon: "\u{1F3E0}" },
-  { id: "calls", label: "Calls", icon: "\u{1F4DE}" },
-  { id: "calendar", label: "Diary", icon: "\u{1F4C5}" },
-  { id: "map", label: "Live Map", icon: "\u{1F4CD}" },
-  { id: "leads", label: "Leads", icon: "\u{1F3AF}" },
-  { id: "team", label: "Team", icon: "\u{1F4CA}" },
-];
-const DEMO_TAB_TITLES = { home: "CalmCall", calls: "Calls", calendar: "Diary", map: "Live Map", leads: "Leads", team: "Team" };
-
-const DEMO_CALL_EXAMPLE = { name: "John Walsh", initials: "JW", phone: "07700 900 214", note: "Hi it's John, my brakes are grinding on my BMW 1 Series and it needs looked at as soon as possible. Please call back at 13:15.", value: 280 };
-const DEMO_CALL_STEP_LABELS = ["Incoming call", "Call missed — CalmCall answers instantly", "Capturing the job", "Booked & confirmed"];
-
 const DEMO_URGENCY_COLOR = { red: "#E24B4A", amber: "#E8A33D", green: "#2A7C6F" };
 const DEMO_URGENCY_LABEL = { red: "Urgent", amber: "Standard", green: "Low priority" };
 
-const DEMO_CALLS = [
-  { id: 1, name: "Priya Shah", initials: "PS", phone: "07700 900 332", time: "08:20", urgency: "red", note: "Boiler emergency — no heating, two kids in the house." },
-  { id: 2, name: "John Walsh", initials: "JW", phone: "07700 900 214", time: "09:05", urgency: "red", note: "Brakes grinding on his BMW 1 Series — wants it looked at today." },
-  { id: 3, name: "Sarah Nguyen", initials: "SN", phone: "07700 900 558", time: "11:42", urgency: "amber", note: "Wants a quote for a kitchen tap replacement, flexible on timing." },
-  { id: 4, name: "Mike Ferreira", initials: "MF", phone: "07700 900 771", time: "13:10", urgency: "amber", note: "General enquiry about annual service pricing." },
-  { id: 5, name: "Grace Okafor", initials: "GO", phone: "07700 900 108", time: "15:36", urgency: "green", note: "Just double-checking opening hours for Saturday." },
-];
-
 const DEMO_CAL_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const DEMO_CAL_EVENTS = {
-  Mon: [{ time: "09:00", title: "MOT — T. Green" }, { time: "13:15", title: "Callback — John, brakes", isNew: true }],
-  Tue: [{ time: "10:30", title: "Callback — Priya, boiler", isNew: true }, { time: "14:00", title: "Install — R. Patel" }],
-  Wed: [{ time: "11:00", title: "Quote visit — Sarah N." }],
-  Thu: [],
-  Fri: [{ time: "09:30", title: "Service — M. Ferreira" }, { time: "16:00", title: "Callback — Grace O." }],
-  Sat: [{ time: "10:00", title: "Emergency call-out" }],
-  Sun: [],
-};
-
-const DEMO_LOCATIONS = [
-  { id: 1, name: "Dave", initials: "D", top: "26%", left: "60%", status: "En route", detail: "Heading to 42 Mill Lane — ETA 12 min.", color: "#E8A33D" },
-  { id: 2, name: "Aisha", initials: "A", top: "56%", left: "28%", status: "On site", detail: "Kitchen refit — started 09:15, roughly 2 hours remaining.", color: "#2A7C6F" },
-  { id: 3, name: "Tom", initials: "T", top: "70%", left: "72%", status: "Available", detail: "Free since 11:40 — nearest to the next job in the queue.", color: "#6B7280" },
-];
-
 const DEMO_LEAD_STAGES = [
   { id: "new", label: "New", color: "#E24B4A" },
   { id: "contacted", label: "Contacted", color: "#E8A33D" },
   { id: "booked", label: "Booked", color: "#2A7C6F" },
   { id: "won", label: "Won", color: "#1C4F47" },
 ];
-const DEMO_LEADS_SEED = [
-  { id: 1, name: "Priya Shah", value: 340, source: "Missed call", stage: "new" },
-  { id: 2, name: "John Walsh", value: 280, source: "Missed call", stage: "new" },
-  { id: 3, name: "Sarah Nguyen", value: 165, source: "SMS enquiry", stage: "contacted" },
-  { id: 4, name: "Mike Ferreira", value: 120, source: "Missed call", stage: "contacted" },
-  { id: 5, name: "R. Patel", value: 890, source: "Website", stage: "booked" },
-  { id: 6, name: "T. Green", value: 75, source: "Repeat customer", stage: "won" },
-];
 
-const DEMO_STAFF = [
-  { id: 1, name: "Dave Coleman", initials: "DC", status: "On the road", calls: 6, color: "#E8A33D" },
-  { id: 2, name: "Aisha Bello", initials: "AB", status: "On site", calls: 4, color: "#2A7C6F" },
-  { id: 3, name: "Tom Ricci", initials: "TR", status: "Available", calls: 9, color: "#1C4F47" },
-  { id: 4, name: "You (Director)", initials: "YOU", status: "Reviewing", calls: 3, color: "#1A1F26" },
-];
+/* Three demo apps, one per kind of service business.
+   Every name, number and booking below is sample data. */
+const DEMO_KINDS = {
+  trades: {
+    label: "Trades & call-outs",
+    who: "Plumbers, electricians, locksmiths, mechanics",
+    blurb: "Jobs that come in as emergencies or call-outs: triage, booking, vans on the map and a pipeline of quotes.",
+    tabs: [
+      { id: "home", label: "Home", icon: "\u{1F3E0}" },
+      { id: "calls", label: "Calls", icon: "\u{1F4DE}" },
+      { id: "calendar", label: "Jobs", icon: "\u{1F4C5}" },
+      { id: "map", label: "Live Map", icon: "\u{1F4CD}" },
+      { id: "leads", label: "Leads", icon: "\u{1F3AF}" },
+      { id: "team", label: "Team", icon: "\u{1F4CA}" },
+    ],
+    titles: { home: "CalmCall", calls: "Calls", calendar: "Jobs", map: "Live Map", leads: "Leads", team: "Team" },
+    money: { amount: "£4,280", line: "From 14 calls that would otherwise have been missed" },
+    example: { name: "John Walsh", initials: "JW", phone: "07700 900 214", note: "Hi it's John, my brakes are grinding on my BMW 1 Series and it needs looked at as soon as possible. Please call back at 13:15.", reply: "Thanks for calling! We've booked your callback for 13:15 today.", valueLine: "£280 job value protected." },
+    steps: ["Incoming call", "Call missed — CalmCall answers instantly", "Capturing the job", "Booked & confirmed"],
+    calls: [
+      { id: 1, name: "Priya Shah", initials: "PS", phone: "07700 900 332", time: "08:20", urgency: "red", note: "Boiler emergency — no heating, two kids in the house." },
+      { id: 2, name: "John Walsh", initials: "JW", phone: "07700 900 214", time: "09:05", urgency: "red", note: "Brakes grinding on his BMW 1 Series — wants it looked at today." },
+      { id: 3, name: "Sarah Nguyen", initials: "SN", phone: "07700 900 558", time: "11:42", urgency: "amber", note: "Wants a quote for a kitchen tap replacement, flexible on timing." },
+      { id: 4, name: "Mike Ferreira", initials: "MF", phone: "07700 900 771", time: "13:10", urgency: "amber", note: "General enquiry about annual service pricing." },
+      { id: 5, name: "Grace Okafor", initials: "GO", phone: "07700 900 108", time: "15:36", urgency: "green", note: "Just double-checking opening hours for Saturday." },
+    ],
+    callsLabel: "missed calls",
+    events: {
+      Mon: [{ time: "09:00", title: "MOT — T. Green" }, { time: "13:15", title: "Callback — John, brakes", isNew: true }],
+      Tue: [{ time: "10:30", title: "Callback — Priya, boiler", isNew: true }, { time: "14:00", title: "Install — R. Patel" }],
+      Wed: [{ time: "11:00", title: "Quote visit — Sarah N." }],
+      Thu: [],
+      Fri: [{ time: "09:30", title: "Service — M. Ferreira" }, { time: "16:00", title: "Callback — Grace O." }],
+      Sat: [{ time: "10:00", title: "Emergency call-out" }],
+      Sun: [],
+    },
+    locations: [
+      { id: 1, name: "Dave", initials: "D", top: "26%", left: "60%", status: "En route", detail: "Heading to 42 Mill Lane — ETA 12 min.", color: "#E8A33D" },
+      { id: 2, name: "Aisha", initials: "A", top: "56%", left: "28%", status: "On site", detail: "Kitchen refit — started 09:15, roughly 2 hours remaining.", color: "#2A7C6F" },
+      { id: 3, name: "Tom", initials: "T", top: "70%", left: "72%", status: "Available", detail: "Free since 11:40 — nearest to the next job in the queue.", color: "#6B7280" },
+    ],
+    leads: [
+      { id: 1, name: "Priya Shah", value: 340, source: "Missed call", stage: "new" },
+      { id: 2, name: "John Walsh", value: 280, source: "Missed call", stage: "new" },
+      { id: 3, name: "Sarah Nguyen", value: 165, source: "SMS enquiry", stage: "contacted" },
+      { id: 4, name: "Mike Ferreira", value: 120, source: "Missed call", stage: "contacted" },
+      { id: 5, name: "R. Patel", value: 890, source: "Website", stage: "booked" },
+      { id: 6, name: "T. Green", value: 75, source: "Repeat customer", stage: "won" },
+    ],
+    stats: [["19", "Calls today"], ["94%", "Answered"]],
+    staff: [
+      { id: 1, name: "Dave Coleman", initials: "DC", status: "On the road", calls: 6, color: "#E8A33D" },
+      { id: 2, name: "Aisha Bello", initials: "AB", status: "On site", calls: 4, color: "#2A7C6F" },
+      { id: 3, name: "Tom Ricci", initials: "TR", status: "Available", calls: 9, color: "#1C4F47" },
+      { id: 4, name: "You (Director)", initials: "YOU", status: "Reviewing", calls: 3, color: "#1A1F26" },
+    ],
+    footnote: "Tap around — home, calls, jobs, live map, leads and team are all live in this demo.",
+  },
 
-function InteractivePhone() {
+  appointments: {
+    label: "Appointments",
+    who: "Barbers, salons, beauticians, tattoo studios",
+    blurb: "Businesses that run on a diary: bookings straight into each chair, reminders that cut no-shows, and a digital loyalty card.",
+    tabs: [
+      { id: "home", label: "Home", icon: "\u{1F3E0}" },
+      { id: "calls", label: "Calls", icon: "\u{1F4DE}" },
+      { id: "calendar", label: "Diary", icon: "\u{1F4C5}" },
+      { id: "loyalty", label: "Loyalty", icon: "\u{2B50}" },
+      { id: "leads", label: "Clients", icon: "\u{1F465}" },
+      { id: "team", label: "Chairs", icon: "\u{1F488}" },
+    ],
+    titles: { home: "CalmCall", calls: "Calls", calendar: "Diary", loyalty: "Loyalty", leads: "New clients", team: "Chairs" },
+    money: { amount: "£1,360", line: "From 41 bookings taken while you were with a client" },
+    example: { name: "Kayleigh Morris", initials: "KM", phone: "07700 900 482", note: "Hiya, can I get a cut and blow dry Saturday morning if there's anything free? Preferably with Leah.", reply: "You're booked with Leah, Saturday 10:30. We'll text you a reminder the day before.", valueLine: "£48 booking secured — no voicemail tag." },
+    steps: ["Incoming call", "You're mid-appointment — CalmCall answers", "Finding a free slot", "Booked & reminder set"],
+    calls: [
+      { id: 1, name: "Kayleigh Morris", initials: "KM", phone: "07700 900 482", time: "09:12", urgency: "amber", note: "Cut & blow dry, Saturday morning, wants Leah." },
+      { id: 2, name: "Ryan Holt", initials: "RH", phone: "07700 900 615", time: "10:40", urgency: "amber", note: "Skin fade and beard trim, any time after 5 today." },
+      { id: 3, name: "Jess Price", initials: "JP", phone: "07700 900 247", time: "12:05", urgency: "red", note: "Running 20 mins late for her 12:30 — asks if she can still come." },
+      { id: 4, name: "Leon Dart", initials: "LD", phone: "07700 900 903", time: "14:18", urgency: "green", note: "Tattoo consultation — half sleeve, wants to see availability next month." },
+      { id: 5, name: "Amira Saleh", initials: "AS", phone: "07700 900 356", time: "16:50", urgency: "green", note: "Asking whether you do lash lifts and the price." },
+    ],
+    callsLabel: "calls handled",
+    events: {
+      Mon: [{ time: "10:00", title: "Leah — Colour, S. Burns" }, { time: "17:15", title: "Marco — Fade & beard, Ryan H.", isNew: true }],
+      Tue: [{ time: "09:30", title: "Leah — Patch test, A. Saleh", isNew: true }, { time: "13:00", title: "Marco — Kids' cut x2" }],
+      Wed: [{ time: "11:00", title: "Studio — Consultation, Leon D.", isNew: true }],
+      Thu: [{ time: "15:00", title: "Leah — Balayage, T. Grant" }],
+      Fri: [{ time: "12:30", title: "Marco — Cut, J. Price" }],
+      Sat: [{ time: "10:30", title: "Leah — Cut & blow dry, Kayleigh M.", isNew: true }, { time: "11:30", title: "Marco — Wedding party x4" }],
+      Sun: [],
+    },
+    loyalty: [
+      { id: 1, name: "Ryan Holt", stamps: 9, of: 10, reward: "Next cut free" },
+      { id: 2, name: "Kayleigh Morris", stamps: 4, of: 8, reward: "Free treatment" },
+      { id: 3, name: "Sam Burns", stamps: 8, of: 8, reward: "Reward ready to redeem", ready: true },
+      { id: 4, name: "Tom Grant", stamps: 2, of: 10, reward: "Next cut free" },
+    ],
+    leads: [
+      { id: 1, name: "Leon Dart", value: 420, source: "Tattoo consultation", stage: "new" },
+      { id: 2, name: "Amira Saleh", value: 45, source: "Missed call", stage: "new" },
+      { id: 3, name: "Bea Collins", value: 85, source: "Instagram message", stage: "contacted" },
+      { id: 4, name: "Kayleigh Morris", value: 48, source: "Missed call", stage: "booked" },
+      { id: 5, name: "Ryan Holt", value: 28, source: "Missed call", stage: "booked" },
+      { id: 6, name: "Sam Burns", value: 95, source: "Repeat client", stage: "won" },
+    ],
+    stats: [["27", "Bookings this week"], ["3%", "No-shows"]],
+    staff: [
+      { id: 1, name: "Leah Wood", initials: "LW", status: "With a client until 11:15", calls: 12, color: "#2A7C6F" },
+      { id: 2, name: "Marco Bianchi", initials: "MB", status: "Free from 14:00", calls: 9, color: "#E8A33D" },
+      { id: 3, name: "Studio chair", initials: "ST", status: "Consultations Wed & Sat", calls: 4, color: "#1C4F47" },
+    ],
+    staffUnit: "bookings",
+    footnote: "Tap around — calls, the diary, loyalty cards, new clients and each chair are all live in this demo.",
+  },
+
+  enquiries: {
+    label: "Enquiries & quotes",
+    who: "Builders, surveyors, landscapers, jewellers",
+    blurb: "Work that starts as an enquiry: site visits and valuations in the diary, quotes sent by text, and follow-ups that chase themselves.",
+    tabs: [
+      { id: "home", label: "Home", icon: "\u{1F3E0}" },
+      { id: "calls", label: "Calls", icon: "\u{1F4DE}" },
+      { id: "calendar", label: "Visits", icon: "\u{1F4C5}" },
+      { id: "quotes", label: "Quotes", icon: "\u{1F4DD}" },
+      { id: "leads", label: "Pipeline", icon: "\u{1F3AF}" },
+      { id: "team", label: "Team", icon: "\u{1F4CA}" },
+    ],
+    titles: { home: "CalmCall", calls: "Enquiries", calendar: "Visits", quotes: "Quotes", leads: "Pipeline", team: "Team" },
+    money: { amount: "£18,450", line: "In quotes from enquiries that would have gone to voicemail" },
+    example: { name: "Helen Price", initials: "HP", phone: "07700 900 729", note: "Hi, we're after a quote for a single-storey rear extension, roughly four by five metres. Could someone come and have a look next week?", reply: "Thanks Helen — site visit booked for Tuesday 10:00. We'll send your quote within 48 hours of the visit.", valueLine: "£24,000 project in the pipeline." },
+    steps: ["Incoming enquiry", "You're on site — CalmCall answers", "Taking the brief", "Visit booked & quote due"],
+    calls: [
+      { id: 1, name: "Helen Price", initials: "HP", phone: "07700 900 729", time: "08:45", urgency: "amber", note: "Single-storey rear extension, about 4 x 5 m. Wants a site visit next week." },
+      { id: 2, name: "Gareth Lowe", initials: "GL", phone: "07700 900 164", time: "10:02", urgency: "red", note: "Buying a house, survey needed before exchange on Friday." },
+      { id: 3, name: "Nina Patel", initials: "NP", phone: "07700 900 593", time: "11:30", urgency: "amber", note: "Garden redesign with patio and lighting — sent photos by text." },
+      { id: 4, name: "Owen Hughes", initials: "OH", phone: "07700 900 838", time: "14:55", urgency: "green", note: "Wants a valuation on his late mum's rings for insurance." },
+      { id: 5, name: "Fiona Clarke", initials: "FC", phone: "07700 900 271", time: "16:20", urgency: "green", note: "Asking roughly what a loft conversion costs, no rush." },
+    ],
+    callsLabel: "enquiries",
+    events: {
+      Mon: [{ time: "09:00", title: "Valuation — O. Hughes" }],
+      Tue: [{ time: "10:00", title: "Site visit — Helen P., extension", isNew: true }, { time: "15:00", title: "Measure-up — N. Patel" }],
+      Wed: [{ time: "08:30", title: "Survey — Gareth L.", isNew: true }],
+      Thu: [{ time: "13:00", title: "Quote follow-up call — F. Clarke" }],
+      Fri: [{ time: "11:00", title: "Start on site — Mill Lane" }],
+      Sat: [],
+      Sun: [],
+    },
+    quotes: [
+      { id: 1, name: "Helen Price", job: "Rear extension", value: 24000, status: "Visit booked", chase: "Quote due Thu" },
+      { id: 2, name: "Nina Patel", job: "Patio & garden lighting", value: 6800, status: "Sent 3 days ago", chase: "Auto-chase tomorrow" },
+      { id: 3, name: "Fiona Clarke", job: "Loft conversion", value: 38500, status: "Viewed twice", chase: "Follow-up call Thu" },
+      { id: 4, name: "Paul Rees", job: "Kitchen knock-through", value: 9200, status: "Accepted", chase: "Deposit paid", won: true },
+    ],
+    leads: [
+      { id: 1, name: "Helen Price", value: 24000, source: "Missed call", stage: "new" },
+      { id: 2, name: "Gareth Lowe", value: 650, source: "Missed call", stage: "new" },
+      { id: 3, name: "Nina Patel", value: 6800, source: "Photos by text", stage: "contacted" },
+      { id: 4, name: "Fiona Clarke", value: 38500, source: "Website", stage: "contacted" },
+      { id: 5, name: "Owen Hughes", value: 90, source: "Missed call", stage: "booked" },
+      { id: 6, name: "Paul Rees", value: 9200, source: "Referral", stage: "won" },
+    ],
+    stats: [["11", "Enquiries this week"], ["38%", "Quotes won"]],
+    staff: [
+      { id: 1, name: "Chris Daly", initials: "CD", status: "On site — Mill Lane", calls: 5, color: "#E8A33D" },
+      { id: 2, name: "Megan Ward", initials: "MW", status: "Writing quotes", calls: 4, color: "#2A7C6F" },
+      { id: 3, name: "You (Director)", initials: "YOU", status: "Reviewing pipeline", calls: 2, color: "#1A1F26" },
+    ],
+    footnote: "Tap around — enquiries, visits, quotes, the pipeline and the team are all live in this demo.",
+  },
+};
+const DEMO_KIND_ORDER = ["trades", "appointments", "enquiries"];
+
+function InteractivePhone({ kind = "trades" }) {
+  const K = DEMO_KINDS[kind] || DEMO_KINDS.trades;
+  const DEMO_TABS = K.tabs;
+  const DEMO_TAB_TITLES = K.titles;
+  const DEMO_CALL_EXAMPLE = K.example;
+  const DEMO_CALL_STEP_LABELS = K.steps;
+  const DEMO_CALLS = K.calls;
+  const DEMO_CAL_EVENTS = K.events;
+  const DEMO_LOCATIONS = K.locations || [];
+  const DEMO_LEADS_SEED = K.leads;
+  const DEMO_STAFF = K.staff;
   const [tab, setTab] = useState("home");
   const [detail, setDetail] = useState(null);
   const [calDay, setCalDay] = useState("Mon");
@@ -998,8 +1130,8 @@ function InteractivePhone() {
     <div style={{ flex: 1, overflowY: "auto", padding: "16px 18px" }}>
       <div style={{ background: T.teal, borderRadius: 16, padding: "18px 20px", marginBottom: 20 }}>
         <p style={{ margin: "0 0 4px", fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", color: "rgba(255,255,255,0.7)" }}>Money made this month</p>
-        <p style={{ margin: "0 0 6px", fontFamily: FONT_DISPLAY, fontSize: 30, fontWeight: 600, color: T.white }}>&pound;4,280</p>
-        <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 12, color: "rgba(255,255,255,0.75)", lineHeight: 1.5 }}>From 14 calls that would otherwise have been missed</p>
+        <p style={{ margin: "0 0 6px", fontFamily: FONT_DISPLAY, fontSize: 30, fontWeight: 600, color: T.white }}>{K.money.amount}</p>
+        <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 12, color: "rgba(255,255,255,0.75)", lineHeight: 1.5 }}>{K.money.line}</p>
       </div>
 
       <p style={sectionLabel}>See it happen</p>
@@ -1027,17 +1159,17 @@ function InteractivePhone() {
         )}
         {callStep === 2 && (
           <>
-            <p style={{ margin: "0 0 8px", fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: T.muted, textTransform: "uppercase", letterSpacing: 0.5 }}>Capturing the enquiry</p>
+            <p style={{ margin: "0 0 8px", fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: T.muted, textTransform: "uppercase", letterSpacing: 0.5 }}>{DEMO_CALL_STEP_LABELS[2]}</p>
             <p style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: 14.5, fontStyle: "italic", color: T.charcoal, lineHeight: 1.5 }}>&ldquo;{DEMO_CALL_EXAMPLE.note}&rdquo;</p>
           </>
         )}
         {callStep === 3 && (
           <>
-            <p style={{ margin: "0 0 8px", fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: T.teal, textTransform: "uppercase", letterSpacing: 0.5 }}>Booked &amp; confirmed</p>
+            <p style={{ margin: "0 0 8px", fontFamily: FONT_BODY, fontSize: 11, fontWeight: 700, color: T.teal, textTransform: "uppercase", letterSpacing: 0.5 }}>{DEMO_CALL_STEP_LABELS[3]}</p>
             <div style={{ background: T.teal, borderRadius: "14px 14px 4px 14px", padding: "10px 14px", marginBottom: 8 }}>
-              <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 12.5, color: T.white, lineHeight: 1.5 }}>Thanks for calling! We&rsquo;ve booked your callback for 13:15 today.</p>
+              <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 12.5, color: T.white, lineHeight: 1.5 }}>{DEMO_CALL_EXAMPLE.reply}</p>
             </div>
-            <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 12, color: T.muted }}>&pound;{DEMO_CALL_EXAMPLE.value} job value protected.</p>
+            <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 12, color: T.muted }}>{DEMO_CALL_EXAMPLE.valueLine}</p>
           </>
         )}
       </button>
@@ -1052,7 +1184,7 @@ function InteractivePhone() {
 
   const CallsScreen = () => (
     <div style={{ flex: 1, overflowY: "auto", padding: "16px 18px" }}>
-      <p style={sectionLabel}>TODAY &mdash; {DEMO_CALLS.length} missed calls</p>
+      <p style={sectionLabel}>TODAY &mdash; {DEMO_CALLS.length} {K.callsLabel}</p>
       {DEMO_CALLS.map(c => (
         <button key={c.id} onClick={() => setDetail({ type: "call", data: c })} style={rowButtonStyle}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -1116,7 +1248,7 @@ function InteractivePhone() {
         }}>{v.initials}</button>
       ))}
       <div style={{ position: "absolute", top: 14, left: 14, background: "rgba(255,255,255,0.9)", borderRadius: 10, padding: "6px 12px" }}>
-        <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 600, color: T.charcoal }}>Live &middot; 3 on the road</span>
+        <span style={{ fontFamily: FONT_BODY, fontSize: 11, fontWeight: 600, color: T.charcoal }}>Live &middot; {DEMO_LOCATIONS.length} on the road</span>
       </div>
     </div>
   );
@@ -1136,7 +1268,7 @@ function InteractivePhone() {
               <button key={l.id} onClick={() => setDetail({ type: "lead", data: l })} style={rowButtonStyle}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: T.charcoal }}>{l.name}</span>
-                  <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: T.teal }}>&pound;{l.value}</span>
+                  <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: T.teal }}>&pound;{l.value.toLocaleString("en-GB")}</span>
                 </div>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 11.5, color: T.muted }}>{l.source}</span>
               </button>
@@ -1147,16 +1279,52 @@ function InteractivePhone() {
     </div>
   );
 
+  const LoyaltyScreen = () => (
+    <div style={{ flex: 1, overflowY: "auto", padding: "16px 18px" }}>
+      <p style={sectionLabel}>Digital stamp cards</p>
+      {(K.loyalty || []).map(c => (
+        <button key={c.id} onClick={() => setDetail({ type: "loyalty", data: c })} style={rowButtonStyle}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: T.charcoal }}>{c.name}</span>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 600, color: c.ready ? T.amberDeep : T.muted }}>{c.stamps}/{c.of}</span>
+          </div>
+          <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+            {Array.from({ length: c.of }).map((_, i) => (
+              <span key={i} style={{ width: 16, height: 16, borderRadius: "50%", background: i < c.stamps ? (c.ready ? T.amber : T.teal) : T.porcelainDeep, border: `1px solid ${i < c.stamps ? "transparent" : T.line}` }} />
+            ))}
+          </div>
+          <span style={{ display: "block", marginTop: 6, fontFamily: FONT_BODY, fontSize: 11.5, color: c.ready ? T.amberDeep : T.muted, fontWeight: c.ready ? 600 : 400 }}>{c.reward}</span>
+        </button>
+      ))}
+    </div>
+  );
+
+  const QuotesScreen = () => (
+    <div style={{ flex: 1, overflowY: "auto", padding: "16px 18px" }}>
+      <p style={sectionLabel}>Open quotes &middot; auto-chasing on</p>
+      {(K.quotes || []).map(q => (
+        <button key={q.id} onClick={() => setDetail({ type: "quote", data: q })} style={rowButtonStyle}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: T.charcoal }}>{q.name}</span>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: T.teal }}>&pound;{q.value.toLocaleString("en-GB")}</span>
+          </div>
+          <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 12, color: T.muted }}>{q.job}</span>
+          <span style={{ display: "inline-block", marginTop: 6, fontFamily: FONT_BODY, fontSize: 10.5, fontWeight: 700, padding: "3px 8px", borderRadius: 100, background: q.won ? T.teal : T.porcelainDeep, color: q.won ? T.white : T.charcoal }}>{q.status} &middot; {q.chase}</span>
+        </button>
+      ))}
+    </div>
+  );
+
   const TeamScreen = () => (
     <div style={{ flex: 1, overflowY: "auto", padding: "16px 18px" }}>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 18 }}>
         <div style={statTile}>
-          <p style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 600, color: T.charcoal }}>19</p>
-          <p style={{ margin: "2px 0 0", fontFamily: FONT_BODY, fontSize: 11, color: T.muted }}>Calls today</p>
+          <p style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 600, color: T.charcoal }}>{K.stats[0][0]}</p>
+          <p style={{ margin: "2px 0 0", fontFamily: FONT_BODY, fontSize: 11, color: T.muted }}>{K.stats[0][1]}</p>
         </div>
         <div style={statTile}>
-          <p style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 600, color: T.charcoal }}>94%</p>
-          <p style={{ margin: "2px 0 0", fontFamily: FONT_BODY, fontSize: 11, color: T.muted }}>Answered</p>
+          <p style={{ margin: 0, fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 600, color: T.charcoal }}>{K.stats[1][0]}</p>
+          <p style={{ margin: "2px 0 0", fontFamily: FONT_BODY, fontSize: 11, color: T.muted }}>{K.stats[1][1]}</p>
         </div>
       </div>
       <p style={sectionLabel}>TEAM</p>
@@ -1168,7 +1336,7 @@ function InteractivePhone() {
               <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: T.charcoal }}>{s.name}</p>
               <p style={{ margin: 0, fontFamily: FONT_BODY, fontSize: 12, color: T.muted }}>{s.status}</p>
             </div>
-            <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: T.muted, flexShrink: 0 }}>{s.calls} calls</span>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 12, color: T.muted, flexShrink: 0 }}>{s.calls} {K.staffUnit || "calls"}</span>
           </div>
         </button>
       ))}
@@ -1198,6 +1366,8 @@ function InteractivePhone() {
             {tab === "calls" && <CallsScreen />}
             {tab === "calendar" && <CalendarScreen />}
             {tab === "map" && <MapScreen />}
+            {tab === "loyalty" && <LoyaltyScreen />}
+            {tab === "quotes" && <QuotesScreen />}
             {tab === "leads" && <LeadsScreen />}
             {tab === "team" && <TeamScreen />}
           </div>
@@ -1271,7 +1441,7 @@ function InteractivePhone() {
                 const next = DEMO_LEAD_STAGES[stageIdx + 1];
                 return (
                   <>
-                    <p style={detailEyebrow}>{DEMO_LEAD_STAGES[stageIdx].label} &middot; &pound;{detail.data.value} est.</p>
+                    <p style={detailEyebrow}>{DEMO_LEAD_STAGES[stageIdx].label} &middot; &pound;{detail.data.value.toLocaleString("en-GB")} est.</p>
                     <h4 style={detailTitle}>{detail.data.name}</h4>
                     <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: T.muted, marginBottom: 18 }}>Sourced from: {detail.data.source}</p>
                     {next ? (
@@ -1291,11 +1461,30 @@ function InteractivePhone() {
                   </>
                 );
               })()}
+              {detail?.type === "loyalty" && (
+                <>
+                  <p style={detailEyebrow}>Loyalty card &middot; {detail.data.stamps} of {detail.data.of} stamps</p>
+                  <h4 style={detailTitle}>{detail.data.name}</h4>
+                  <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: T.muted, lineHeight: 1.6, marginBottom: 18 }}>A stamp is added automatically when each appointment is marked done, and the client sees their card in their own app. No paper cards to lose.</p>
+                  <button style={primaryBtn}>{detail.data.ready ? "Redeem reward" : "Add a stamp"}</button>
+                </>
+              )}
+              {detail?.type === "quote" && (
+                <>
+                  <p style={detailEyebrow}>{detail.data.status} &middot; &pound;{detail.data.value.toLocaleString("en-GB")}</p>
+                  <h4 style={detailTitle}>{detail.data.name}</h4>
+                  <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: T.muted, lineHeight: 1.6, marginBottom: 18 }}>{detail.data.job}. Sent by text with an accept-and-pay-deposit link. {detail.data.won ? "Accepted and deposit paid." : `${detail.data.chase} — CalmCall chases it for you on day 2, 5 and 10.`}</p>
+                  <div style={{ display: "flex", gap: 10 }}>
+                    <button style={primaryBtn}>{detail.data.won ? "Book start date" : "Chase now"}</button>
+                    <button style={secondaryBtn}>View quote</button>
+                  </div>
+                </>
+              )}
               {detail?.type === "staff" && (
                 <>
                   <p style={detailEyebrow}>{detail.data.status}</p>
                   <h4 style={detailTitle}>{detail.data.name}</h4>
-                  <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: T.muted, lineHeight: 1.6, marginBottom: 18 }}>Handled {detail.data.calls} calls today &mdash; visible to directors in real time, across every staff member's phone.</p>
+                  <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: T.muted, lineHeight: 1.6, marginBottom: 18 }}>Handled {detail.data.calls} {K.staffUnit || "calls"} today &mdash; visible to the owner in real time, across every team member's phone.</p>
                   <button style={primaryBtn}>View full activity</button>
                 </>
               )}
@@ -1304,7 +1493,7 @@ function InteractivePhone() {
         </div>
       </div>
       <p style={{ textAlign: "center", fontFamily: FONT_BODY, fontSize: 12.5, color: T.muted, marginTop: 16, fontWeight: 500, maxWidth: 300, marginLeft: "auto", marginRight: "auto" }}>
-        Tap around &mdash; home, calls, diary, live map, leads and team are all live in this demo.
+        {K.footnote}
       </p>
     </div>
   );
@@ -1425,7 +1614,29 @@ function CustomerTrackerDemo() {
   );
 }
 
+function DemoKindPicker({ kind, setKind }) {
+  return (
+    <div role="tablist" aria-label="Choose your type of business" className="demo-kind-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12, maxWidth: 860, margin: "0 auto 36px" }}>
+      {DEMO_KIND_ORDER.map(id => {
+        const k = DEMO_KINDS[id];
+        const on = id === kind;
+        return (
+          <button key={id} role="tab" aria-selected={on} onClick={() => setKind(id)} style={{
+            textAlign: "left", cursor: "pointer", borderRadius: 18, padding: "18px 20px",
+            background: on ? T.teal : T.white, border: `1.5px solid ${on ? T.teal : T.line}`,
+            boxShadow: on ? "0 12px 30px rgba(28,79,71,0.18)" : "none", transition: "all .2s",
+          }}>
+            <span style={{ display: "block", fontFamily: FONT_DISPLAY, fontSize: 18, fontWeight: 600, color: on ? T.white : T.charcoal, marginBottom: 4 }}>{k.label}</span>
+            <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 13, color: on ? "rgba(255,255,255,0.78)" : T.muted, lineHeight: 1.45 }}>{k.who}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function TryDemo({ setPage }) {
+  const [kind, setKind] = useState("trades");
   return (
     <div>
       <section style={{ padding: "80px 28px 40px", background: T.porcelain, textAlign: "center" }}>
@@ -1434,13 +1645,16 @@ function TryDemo({ setPage }) {
           This is what your team would actually use.
         </h1>
         <p style={{ fontFamily: FONT_BODY, fontSize: 16.5, color: T.muted, maxWidth: 560, margin: "0 auto" }}>
-          A live, working example &mdash; not a screenshot. Tap through calls, the diary, live van tracking, leads and the team dashboard exactly as your business would see them.
+          A live, working example &mdash; not a screenshot. Pick the kind of business closest to yours, then tap through it exactly as you would on your own phone.
         </p>
         <div style={{ marginTop: 28 }}><CallDemo center /></div>
       </section>
 
       <section style={{ padding: "20px 28px 60px", background: T.porcelain }}>
-        <InteractivePhone />
+        <p style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: T.amberDeep, marginBottom: 14, textAlign: "center" }}>Pick your kind of business</p>
+        <DemoKindPicker kind={kind} setKind={setKind} />
+        <p style={{ fontFamily: FONT_BODY, fontSize: 15, color: T.muted, maxWidth: 560, margin: "0 auto 28px", textAlign: "center", lineHeight: 1.6 }}>{DEMO_KINDS[kind].blurb}</p>
+        <InteractivePhone key={kind} kind={kind} />
       </section>
 
       <CustomerTrackerDemo />
@@ -1978,6 +2192,7 @@ export default function App() {
           .steps-grid { grid-template-columns: 1fr 1fr !important; }
           .trades-grid { grid-template-columns: 1fr 1fr !important; }
           .scenario-grid { grid-template-columns: 1fr !important; }
+          .demo-kind-grid { grid-template-columns: 1fr !important; }
           .pricing-grid { grid-template-columns: 1fr !important; }
           .lanes-grid, .split-grid, .eco-grid, .plans-grid { grid-template-columns: 1fr !important; }
           .lane { padding: 28px 0 8px !important; border-left: none !important; }
