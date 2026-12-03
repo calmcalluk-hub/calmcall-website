@@ -175,8 +175,8 @@ function Footer({ setPage }) {
             <p style={{ fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.7, color: "rgba(255,255,255,0.55)", marginBottom: 16 }}>
               Business call control without the overwhelm. Never let a missed call become a missed opportunity.
             </p>
-            <a href="mailto:calmcalluk@gmail.com" style={{ fontFamily: FONT_BODY, fontSize: 14, color: T.amber, textDecoration: "none", fontWeight: 500 }}>
-              calmcalluk@gmail.com
+            <a href="mailto:hello@calmcall.co.uk" style={{ fontFamily: FONT_BODY, fontSize: 14, color: T.amber, textDecoration: "none", fontWeight: 500 }}>
+              hello@calmcall.co.uk
             </a>
             <div style={{ marginTop: 20 }}><CallDemo dark /></div>
           </div>
