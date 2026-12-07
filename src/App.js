@@ -1582,8 +1582,14 @@ function CustomerTrackerDemo() {
             The tracking link they get by text.
           </h2>
           <p style={{ fontFamily: FONT_BODY, fontSize: 16, color: T.muted, maxWidth: 560, margin: "0 auto" }}>
-            Tap through the stages of a job to see the page your customer opens &mdash; booked, on the way, on site, complete.
+            Watch the 50-second tour, then tap through the stages yourself to see the page your customer opens &mdash; booked, on the way, on site, complete.
           </p>
+        </div>
+
+        <div style={{ borderRadius: 22, overflow: "hidden", border: `1px solid ${T.line}`, background: T.white, aspectRatio: "16 / 9", marginBottom: 28, boxShadow: "0 24px 50px rgba(0,0,0,0.08)" }}>
+          <video src="/calmcall-customer-app.mp4" poster="/calmcall-customer-app-poster.jpg" autoPlay muted loop playsInline controls preload="metadata"
+            aria-label="Animated tour of the CalmCall customer job tracker: the booking text, booked, on the way, on site, job complete with a thank-you reward and loyalty stamp, and a review request"
+            style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
         </div>
 
         <div style={{ borderRadius: 22, overflow: "hidden", border: `1px solid ${T.line}`, background: T.white }}>
