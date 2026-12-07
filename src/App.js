@@ -585,7 +585,7 @@ const HOME_PLANS = [
   { name: "Pro", price: "£89.99", per: "/month", from: true, tag: "Most popular", line: "Your own branded call app, with diary, instant callback, red-amber-green triage and a dedicated account manager." },
   { name: "Enterprise", price: "Custom", per: "", from: false, line: "For teams: a director's dashboard, live location tracking for vans and team-wide callback tracking." },
 ];
-const GARAGE_PHOTO_SRC = "/garage-mechanics.jpg";
+const GARAGE_PHOTO_SRC = "/garage-mechanic.jpg";
 const VOICE_CLONE_PRICE = "£19.99";
 const VOICE_SAMPLE_SRC = null; // e.g. "/voice-sample.mp3" — the play button appears once this is set
 
@@ -702,8 +702,8 @@ function Home({ setPage }) {
       <section style={{ padding: "96px 28px", background: T.teal, overflow: "hidden" }}>
         <div className="split-grid" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "0.95fr 1.05fr", gap: 64, alignItems: "center" }}>
           <div style={{ position: "relative", maxWidth: 440, width: "100%", margin: "0 auto" }}>
-            <img src={GARAGE_PHOTO_SRC} alt="Two mechanics working under a car raised on a ramp in a garage" loading="lazy"
-              style={{ display: "block", width: "100%", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "50% 72%", borderRadius: 24, boxShadow: "0 30px 60px rgba(0,0,0,0.3)" }} />
+            <img src={GARAGE_PHOTO_SRC} alt="A mechanic working under a car raised on a lift in a garage" loading="lazy"
+              style={{ display: "block", width: "100%", aspectRatio: "4 / 5", objectFit: "cover", objectPosition: "50% 50%", borderRadius: 24, boxShadow: "0 30px 60px rgba(0,0,0,0.3)" }} />
             <div className="photo-card photo-card-top" style={{ position: "absolute", top: 24, left: -28, background: T.white, borderRadius: 16, padding: "12px 16px", boxShadow: "0 14px 34px rgba(0,0,0,0.22)", maxWidth: 230 }}>
               <p style={{ fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 700, color: "#E24B4A", margin: "0 0 3px" }}>Incoming call, 10:42</p>
               <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: T.charcoal, margin: 0, lineHeight: 1.35 }}>Nobody's free to pick up.</p>
@@ -720,7 +720,7 @@ function Home({ setPage }) {
             <p style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: T.amber, margin: "0 0 14px" }}>A real Tuesday morning</p>
             <H2 light>Both hands full. Phone still ringing.</H2>
             <Lede light>
-              Two of you under a car, exhaust halfway off. That call could be next week's best job, and by the time you've washed your hands they've rung someone else.
+              You're under a car, exhaust halfway off. That call could be next week's best job, and by the time you've washed your hands they've rung someone else.
             </Lede>
             <ul style={{ listStyle: "none", padding: 0, margin: "28px 0 0", display: "flex", flexDirection: "column", gap: 12 }}>
               {["Answered in your voice while you keep working", "Job booked straight into the diary", "Customer gets a text, you get the details"].map(t => (
