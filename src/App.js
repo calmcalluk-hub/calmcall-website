@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { TRADE_PAGES, BLOG_POSTS } from "./content";
 
 /* ============================================================
    CALMCALL — MARKETING SITE
@@ -86,18 +87,18 @@ function Nav({ page, setPage }) {
 
         <div style={{ display: "flex", alignItems: "center", gap: 36 }} className="nav-desktop">
           {NAV_LINKS.filter(l => l.id !== "home").map(l => (
-            <button
+            <a
               key={l.id}
-              onClick={() => setPage(l.id)}
+              href={PAGE_PATHS[l.id]}
+              onClick={e => { e.preventDefault(); setPage(l.id); }}
               style={{
-                background: "none", border: "none", cursor: "pointer",
+                textDecoration: "none", cursor: "pointer",
                 fontFamily: FONT_BODY, fontSize: 14.5, fontWeight: 500,
-                color: page === l.id ? T.teal : T.ink,
-                padding: 0,
+                color: page === l.id || (l.id === "blog" && page === "post") ? T.teal : T.ink,
               }}
             >
               {l.label}
-            </button>
+            </a>
           ))}
           <button
             onClick={() => setPage("contact")}
@@ -123,18 +124,19 @@ function Nav({ page, setPage }) {
       {mobileOpen && (
         <div style={{ background: T.porcelain, borderTop: `1px solid ${T.line}`, padding: "8px 28px 20px" }} className="nav-mobile-panel">
           {NAV_LINKS.map(l => (
-            <button
+            <a
               key={l.id}
-              onClick={() => { setPage(l.id); setMobileOpen(false); }}
+              href={PAGE_PATHS[l.id]}
+              onClick={e => { e.preventDefault(); setPage(l.id); setMobileOpen(false); }}
               style={{
-                display: "block", width: "100%", textAlign: "left",
-                background: "none", border: "none", padding: "12px 0",
+                display: "block", width: "100%", textAlign: "left", textDecoration: "none",
+                padding: "12px 0",
                 fontFamily: FONT_BODY, fontSize: 16, fontWeight: 500,
                 color: page === l.id ? T.teal : T.ink, borderBottom: `1px solid ${T.line}`,
               }}
             >
               {l.label}
-            </button>
+            </a>
           ))}
         </div>
       )}
@@ -162,6 +164,51 @@ function CallDemo({ dark, center, style }) {
   );
 }
 
+const PhoneIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+);
+const SearchIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+);
+const MissedIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M16 2l6 6M22 2l-6 6"/><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+);
+
+/* The headline proof: ring the real AI right now. */
+function LiveCallCard() {
+  return (
+    <a href={DEMO_TEL} className="live-call-card" aria-label={`Ring our AI receptionist now on ${DEMO_NUMBER}`}
+      style={{ display: "flex", alignItems: "center", gap: 18, textDecoration: "none", background: T.charcoal, borderRadius: 22, padding: "18px 22px 18px 18px", maxWidth: 520, boxShadow: "0 20px 44px rgba(26,31,38,0.22)" }}>
+      <span className="ring-pulse" style={{ width: 58, height: 58, borderRadius: "50%", background: T.amber, color: T.charcoal, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+        <PhoneIcon size={24} />
+      </span>
+      <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+        <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: "rgba(255,255,255,0.7)", marginBottom: 2 }}>
+          Don't take our word for it. Ring the AI now:
+        </span>
+        <span style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(24px, 3vw, 30px)", fontWeight: 600, color: T.white, letterSpacing: 0.4, lineHeight: 1.15 }}>{DEMO_NUMBER}</span>
+        <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: T.amber, fontWeight: 600, marginTop: 3 }}>
+          Ask it to book you in, like a real customer would &rarr;
+        </span>
+      </span>
+    </a>
+  );
+}
+
+/* Fixed bottom bar on phones: the two actions that matter. */
+function MobileActionBar({ setPage }) {
+  return (
+    <div className="mobile-action-bar" role="region" aria-label="Quick actions">
+      <a href={DEMO_TEL} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: T.amber, color: T.charcoal, borderRadius: 100, padding: "13px 0", fontFamily: FONT_BODY, fontSize: 15, fontWeight: 700, textDecoration: "none" }}>
+        <PhoneIcon /> Ring the AI
+      </a>
+      <button onClick={() => setPage("contact")} style={{ flex: 1, background: T.white, color: T.teal, border: "none", borderRadius: 100, padding: "13px 0", fontFamily: FONT_BODY, fontSize: 15, fontWeight: 700, cursor: "pointer" }}>
+        Book a demo
+      </button>
+    </div>
+  );
+}
+
 function Footer({ setPage }) {
   return (
     <footer style={{ background: T.charcoal, color: "rgba(255,255,255,0.75)", padding: "64px 28px 32px" }}>
@@ -182,25 +229,34 @@ function Footer({ setPage }) {
           </div>
           <div style={{ display: "flex", gap: 56, flexWrap: "wrap" }}>
             <div>
+              <p style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 16 }}>Who it's for</p>
+              <div className="footer-trades" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 28 }}>
+                {TRADE_PAGES.map(t => (
+                  <a key={t.slug} href={`/${t.slug}`} onClick={e => { e.preventDefault(); setPage(`/${t.slug}`); }} style={{ display: "block", color: "rgba(255,255,255,0.75)", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, textDecoration: "none" }}>
+                    {t.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div>
               <p style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 16 }}>Company</p>
               {["home", "about", "blog", "contact"].map(id => (
-                <button key={id} onClick={() => setPage(id)} style={{ display: "block", background: "none", border: "none", color: "rgba(255,255,255,0.75)", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, cursor: "pointer", textAlign: "left", padding: 0, textTransform: "capitalize" }}>
+                <a key={id} href={PAGE_PATHS[id]} onClick={e => { e.preventDefault(); setPage(id); }} style={{ display: "block", textDecoration: "none", color: "rgba(255,255,255,0.75)", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, textTransform: "capitalize" }}>
                   {id}
-                </button>
+                </a>
               ))}
             </div>
             <div>
               <p style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 16 }}>Product</p>
               <button onClick={() => setPage("try")} style={{ display: "block", background: "none", border: "none", color: "rgba(255,255,255,0.75)", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, cursor: "pointer", textAlign: "left", padding: 0 }}>Try CalmCall</button>
               <button onClick={() => setPage("pricing")} style={{ display: "block", background: "none", border: "none", color: "rgba(255,255,255,0.75)", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, cursor: "pointer", textAlign: "left", padding: 0 }}>Pricing</button>
-              <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, color: "rgba(255,255,255,0.4)" }}>Basic</span>
-              <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, color: "rgba(255,255,255,0.4)" }}>Pro</span>
-              <span style={{ display: "block", fontFamily: FONT_BODY, fontSize: 14, color: "rgba(255,255,255,0.4)" }}>Enterprise</span>
+              <button onClick={() => setPage("pricing")} style={{ display: "block", background: "none", border: "none", color: "rgba(255,255,255,0.75)", fontFamily: FONT_BODY, fontSize: 14, marginBottom: 10, cursor: "pointer", textAlign: "left", padding: 0 }}>Pro, {PRO_PRICE}/mo</button>
+              <button onClick={() => setPage("pricing")} style={{ display: "block", background: "none", border: "none", color: "rgba(255,255,255,0.75)", fontFamily: FONT_BODY, fontSize: 14, cursor: "pointer", textAlign: "left", padding: 0 }}>Business</button>
             </div>
           </div>
         </div>
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.12)", paddingTop: 24, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-          <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: "rgba(255,255,255,0.4)" }}>© 2026 CalmCall. All rights reserved.</span>
+          <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: "rgba(255,255,255,0.4)" }}>© 2026 CalmCall Enterprises Ltd. All rights reserved.</span>
           <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: "rgba(255,255,255,0.4)" }}>Business Call Control Without The Overwhelm</span>
         </div>
       </div>
@@ -409,8 +465,8 @@ function MissedCallWidget() {
     return (
       <div style={{ background: T.white, border: `1px solid ${T.line}`, borderRadius: 18, padding: "20px 22px", maxWidth: 400, marginBottom: 20 }}>
         <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 14 }}>
-          <div style={{ width: 38, height: 38, borderRadius: 11, background: "#FBEDEA", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 17 }}>
-            &#128222;
+          <div style={{ width: 38, height: 38, borderRadius: 11, background: "#FBEDEA", color: "#B8483A", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <MissedIcon />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, color: "#B8483A", margin: 0 }}>Missed call at {current.time}</p>
@@ -516,8 +572,8 @@ function BusinessTypeFinder({ setPage }) {
         Don't see your trade?
       </p>
       <div style={{ position: "relative" }}>
-        <span style={{ position: "absolute", left: 22, top: "50%", transform: "translateY(-50%)", fontSize: 16, pointerEvents: "none" }} aria-hidden="true">
-          &#128269;
+        <span style={{ position: "absolute", left: 22, top: "50%", transform: "translateY(-50%)", color: T.muted, pointerEvents: "none", display: "flex" }} aria-hidden="true">
+          <SearchIcon />
         </span>
         <input
           type="text"
@@ -564,12 +620,17 @@ function BusinessTypeFinder({ setPage }) {
               </p>
             </>
           )}
-          <button onClick={() => setPage("contact")} style={{
-            background: T.teal, color: T.white, border: "none", padding: "12px 26px", borderRadius: 100,
-            fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, cursor: "pointer",
-          }}>
-            See how it'd work for you
-          </button>
+          {(() => {
+            const tp = match && TRADE_PAGES.find(t => t.name === match.name || (match.name === "Beauticians" && t.slug === "beauticians"));
+            return (
+              <button onClick={() => setPage(tp ? `/${tp.slug}` : "contact")} style={{
+                background: T.teal, color: T.white, border: "none", padding: "12px 26px", borderRadius: 100,
+                fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, cursor: "pointer",
+              }}>
+                {tp ? `See CalmCall for ${tp.name.toLowerCase()}` : "See how it'd work for you"}
+              </button>
+            );
+          })()}
         </div>
       )}
     </div>
@@ -580,10 +641,10 @@ function BusinessTypeFinder({ setPage }) {
    HOME PAGE
    Edit these three constants to change prices and the voice sample.
    ============================================================ */
+const PRO_PRICE = "£59.99";
 const HOME_PLANS = [
-  { name: "Basic", price: "£49.99", per: "/month", from: true, line: "SMS capture for single business owners. Every missed caller gets an instant reply, and you get a callback reminder." },
-  { name: "Pro", price: "£89.99", per: "/month", from: true, tag: "Most popular", line: "Your own branded call app, with diary, instant callback, red-amber-green triage and a dedicated account manager." },
-  { name: "Enterprise", price: "Custom", per: "", from: false, line: "For teams: a director's dashboard, live location tracking for vans and team-wide callback tracking." },
+  { name: "Pro", price: PRO_PRICE, per: "/month", from: false, tag: "For owner-operators", line: "The full CalmCall app: answers every call, books the diary, texts customers, sends tracking links and shows what it won you. Flat price, no minute caps." },
+  { name: "Business", price: "Custom", per: "", from: false, line: "Everything in Pro for the whole team: an app on every phone, a director's dashboard, live van map and team-wide callback tracking. Priced to your team." },
 ];
 const GARAGE_PHOTO_SRC = "/garage-mechanic.jpg";
 const VOICE_CLONE_PRICE = "£19.99";
@@ -653,19 +714,22 @@ function Home({ setPage }) {
       {/* HERO */}
       <section className="hero-section" style={{ background: `linear-gradient(180deg, ${T.porcelain} 0%, ${T.porcelainDeep} 100%)`, padding: "72px 28px 64px" }}>
         <div className="hero-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "0.85fr 1.15fr", gap: 56, alignItems: "center" }}>
-          <EcosystemPhone />
-          <div>
+          <div className="hero-phone"><EcosystemPhone /></div>
+          <div className="hero-copy">
+            <p style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: T.amberDeep, margin: "0 0 16px", display: "flex", alignItems: "center", gap: 8 }}>
+              <span className="live-dot" aria-hidden="true" />The AI receptionist for UK trades, barbers and salons
+            </p>
             <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(40px, 5.4vw, 66px)", lineHeight: 1.03, fontWeight: 600, color: T.charcoal, letterSpacing: -1.5, margin: "0 0 24px" }}>
-              Your calls, bookings and customers, handled.
+              Never lose a job to a missed call again.
             </h1>
-            <p style={{ fontFamily: FONT_BODY, fontSize: 18.5, lineHeight: 1.6, color: T.ink, maxWidth: 520, margin: "0 0 34px" }}>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 18.5, lineHeight: 1.6, color: T.ink, maxWidth: 520, margin: "0 0 30px" }}>
               CalmCall answers when you can't, in your own voice. It books the job, texts the customer, lets them track you to the door, and shows you what it all earned.
             </p>
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 30 }}>
+            <LiveCallCard />
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", margin: "26px 0 30px" }}>
               <button onClick={() => setPage("contact")} style={btnPrimary}>Book a demo</button>
-              <button onClick={() => setPage("try")} style={btnGhost}>Try it yourself</button>
+              <button onClick={() => setPage("try")} style={btnGhost}>Tap through the app</button>
             </div>
-            <div style={{ marginBottom: 30 }}><CallDemo /></div>
             <ul className="proof-list" style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 24px", maxWidth: 520 }}>
               {["Works on iPhone and Android", "Flat price, no minute caps", "Live in about ten minutes", "Keep your own number"].map(t => (
                 <li key={t} style={{ fontFamily: FONT_BODY, fontSize: 14.5, color: T.charcoal, display: "flex", gap: 10, alignItems: "center" }}>
@@ -852,8 +916,8 @@ function Home({ setPage }) {
         <div style={{ maxWidth: 1080, margin: "0 auto" }}>
           <H2>Simple monthly prices. No meter running.</H2>
           <Lede>Other services count your minutes, so a chatty caller costs you money. CalmCall doesn't.</Lede>
-          <div className="plans-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20, marginTop: 44 }}>
-            {HOME_PLANS.map((p, i) => (
+          <div className="plans-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20, marginTop: 44, maxWidth: 860 }}>
+            {HOME_PLANS.map((p, i0) => { const i = i0 === 0 ? 1 : 0; return (
               <div key={p.name} style={{ background: i === 1 ? T.teal : T.white, borderRadius: 20, padding: "28px 26px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "0 0 12px" }}>
                   <p style={{ fontFamily: FONT_BODY, fontSize: 15, fontWeight: 600, color: i === 1 ? T.amber : T.teal, margin: 0 }}>{p.name}</p>
@@ -866,7 +930,7 @@ function Home({ setPage }) {
                 </p>
                 <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: i === 1 ? "rgba(255,255,255,0.8)" : T.ink, margin: 0 }}>{p.line}</p>
               </div>
-            ))}
+            ); })}
           </div>
           <p style={{ fontFamily: FONT_BODY, fontSize: 15, color: T.ink, margin: "24px 0 0" }}>
             Add your own voice for a one-time {VOICE_CLONE_PRICE}.{" "}
@@ -1500,11 +1564,11 @@ function InteractivePhone({ kind = "trades" }) {
 }
 
 const TRY_DEMO_FEATURES = [
-  { title: "Missed call capture & triage", tier: "Basic, Pro & Enterprise", desc: "Every missed call captured and colour-coded red, amber or green — so you always know who to call back first." },
-  { title: "Calendar & callbacks", tier: "Pro & Enterprise", desc: "Callbacks land straight in your diary the moment they're captured — no manual booking." },
-  { title: "Live location tracking", tier: "Enterprise", desc: "See every van and every job on the map in real time, wherever your team is working." },
-  { title: "Lead pipeline", tier: "Pro & Enterprise", desc: "Track every enquiry from first contact through to a won job, without it slipping through the cracks." },
-  { title: "Team & director dashboard", tier: "Enterprise", desc: "Full visibility across every staff member's calls, callbacks and performance, in one place." },
+  { title: "Missed call capture & triage", tier: "Pro & Business", desc: "Every missed call captured and colour-coded red, amber or green — so you always know who to call back first." },
+  { title: "Calendar & callbacks", tier: "Pro & Business", desc: "Callbacks land straight in your diary the moment they're captured — no manual booking." },
+  { title: "Team map", tier: "Business", desc: "See every van and every job on the map in real time, wherever your team is working." },
+  { title: "Lead pipeline", tier: "Pro & Business", desc: "Track every enquiry from first contact through to a won job, without it slipping through the cracks." },
+  { title: "Team & director dashboard", tier: "Business", desc: "Full visibility across every staff member's calls, callbacks and performance, in one place." },
 ];
 
 /* ============================================================
@@ -1711,65 +1775,59 @@ function Pricing({ setPage }) {
   const [mobileTier, setMobileTier] = useState("pro");
   const tierMeta = [
     {
-      key: "basic", name: "Basic", tag: null, bestFor: "Single business owners", from: "From £49.99/mo",
-      desc: "SMS-only capture. The simplest way to stop losing calls.",
+      key: "pro", name: "Pro", tag: "Most popular", bestFor: "Owner-operators", from: `${PRO_PRICE}/mo`,
+      desc: "The whole CalmCall app for one business. Every call answered, every job booked.",
       highlights: [
-        "Never let a missed call go unanswered",
-        "Customer gets an instant reply, automatically",
-        "Live in minutes — no training needed",
+        "AI receptionist that answers every call you miss",
+        "Jobs and appointments straight into your diary",
+        "Customer texts, reminders and a live tracking link",
+        "Flat monthly price, with no minute caps",
       ],
-      cta: "Start with Basic", highlight: false,
+      cta: "Book a Pro demo", highlight: true,
     },
     {
-      key: "pro", name: "Pro", tag: "Most popular", bestFor: "Solo traders", from: "From £89.99/mo",
-      desc: "The full branded app — your own personal call CRM.",
+      key: "business", name: "Business", tag: null, bestFor: "Teams and multi-van firms", from: "Priced to your team",
+      desc: "Everything in Pro, rolled out across your whole team with full visibility.",
       highlights: [
-        "Your own branded call app",
-        "Colour-coded urgency, so you call the right people first",
-        "A dedicated manager who knows your business",
-      ],
-      cta: "Start with Pro", highlight: true,
-    },
-    {
-      key: "enterprise", name: "Enterprise", tag: null, bestFor: "Teams", from: null,
-      desc: "Full visibility across every call, every job, every van.",
-      highlights: [
-        "See every call, every staff member, in real time",
-        "Track vans and jobs with live location tracking",
-        "Built to scale as your team grows",
+        "The app on every staff member's phone",
+        "Director's dashboard: calls, callbacks and performance",
+        "Live map of every van and every job",
       ],
       cta: "Talk to us", highlight: false,
     },
   ];
 
-  // "full" = included, "partial" = limited/personal-only version, null = not included
+  // "full" = included, null = not included
   const groups = [
     {
-      label: "Missed call capture",
+      label: "Every call answered",
       rows: [
-        { label: "Instant SMS when a call is missed", basic: "full", pro: "full", enterprise: "full" },
-        { label: "Customer confirmation SMS", basic: "full", pro: "full", enterprise: "full" },
-        { label: "15-minute callback reminder", basic: "full", pro: "full", enterprise: "full" },
+        { label: "AI receptionist answers missed, busy and out-of-hours calls", pro: "full", business: "full" },
+        { label: "Full transcript and summary of every call", pro: "full", business: "full" },
+        { label: "Red / amber / green urgency triage", pro: "full", business: "full" },
+        { label: "Instant text to every caller", pro: "full", business: "full" },
+        { label: "Keep your own number", pro: "full", business: "full" },
       ],
     },
     {
-      label: "Personal call app",
+      label: "Your bookings and customers",
       rows: [
-        { label: "Premium branded app", basic: null, pro: "full", enterprise: "full" },
-        { label: "Calendar & instant callback", basic: null, pro: "full", enterprise: "full" },
-        { label: "Red / amber / green urgency triage", basic: null, pro: "full", enterprise: "full" },
-        { label: "Dedicated accounts manager", basic: null, pro: "full", enterprise: "full" },
-        { label: "Fully tweakable to your business", basic: null, pro: "full", enterprise: "full" },
+        { label: "Your own branded CalmCall app (iPhone, Android, desktop)", pro: "full", business: "full" },
+        { label: "Diary, bookings and instant callbacks", pro: "full", business: "full" },
+        { label: "Confirmation and reminder texts", pro: "full", business: "full" },
+        { label: "Customer tracking link", pro: "full", business: "full" },
+        { label: "Revenue dashboard: what CalmCall won you", pro: "full", business: "full" },
+        { label: "Set up with you by a real person, UK support", pro: "full", business: "full" },
       ],
     },
     {
-      label: "Team & director visibility",
+      label: "Team and director visibility",
       rows: [
-        { label: "App on every staff member's phone", basic: null, pro: "partial", enterprise: "full" },
-        { label: "Director's dashboard — staff engagement & call tracking", basic: null, pro: null, enterprise: "full" },
-        { label: "Live location tracker for driving jobs", basic: null, pro: null, enterprise: "full" },
-        { label: "Team-wide callback tracking", basic: null, pro: null, enterprise: "full" },
-        { label: "Lead capture per staff member", basic: null, pro: null, enterprise: "full" },
+        { label: "App on every staff member's phone", pro: null, business: "full" },
+        { label: "Director's dashboard: staff calls and callbacks", pro: null, business: "full" },
+        { label: "Live map of vans and jobs", pro: null, business: "full" },
+        { label: "Team-wide callback tracking", pro: null, business: "full" },
+        { label: "Lead capture per staff member", pro: null, business: "full" },
       ],
     },
   ];
@@ -1779,7 +1837,7 @@ function Pricing({ setPage }) {
       return <span style={{ color: highlight ? T.amber : T.teal, fontWeight: 700, fontSize: 16 }}>✓</span>;
     }
     if (state === "partial") {
-      return <span style={{ color: highlight ? "rgba(255,255,255,0.55)" : T.muted, fontWeight: 600, fontSize: 12, letterSpacing: 0.3 }}>Basic only</span>;
+      return <span style={{ color: highlight ? "rgba(255,255,255,0.55)" : T.muted, fontWeight: 600, fontSize: 12, letterSpacing: 0.3 }}>Limited</span>;
     }
     return <span style={{ color: highlight ? "rgba(255,255,255,0.25)" : "#D8D5CB", fontSize: 15 }}>—</span>;
   };
@@ -1789,16 +1847,16 @@ function Pricing({ setPage }) {
       <section style={{ padding: "80px 28px 40px", textAlign: "center", background: T.porcelain }}>
         <p style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: T.amberDeep, marginBottom: 16 }}>Pricing</p>
         <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(32px, 4.5vw, 48px)", fontWeight: 600, color: T.charcoal, marginBottom: 18 }}>
-          Find the right level of control.
+          Two plans. No meter running.
         </h1>
         <p style={{ fontFamily: FONT_BODY, fontSize: 16.5, color: T.muted, maxWidth: 540, margin: "0 auto" }}>
-          Three tiers, each one earning the next. Book a demo and we'll recommend the right fit for your business.
+          One flat price for owner-operators, and a team plan when you've got staff on the road. Your own voice is a one-time {VOICE_CLONE_PRICE} on either plan.
         </p>
       </section>
 
       {/* Tier header cards */}
       <section style={{ padding: "40px 28px 0", background: T.porcelain }}>
-        <div style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }} className="pricing-grid">
+        <div style={{ maxWidth: 860, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 24 }} className="pricing-grid">
           {tierMeta.map(t => (
             <div key={t.key} style={{
               background: t.highlight ? T.teal : T.white,
@@ -1847,7 +1905,7 @@ function Pricing({ setPage }) {
 
       {/* Feature comparison table (desktop) */}
       <section style={{ padding: "48px 28px 100px", background: T.porcelain }}>
-        <div className="pricing-table-desktop" style={{ maxWidth: 1080, margin: "0 auto", overflowX: "auto" }}>
+        <div className="pricing-table-desktop" style={{ maxWidth: 860, margin: "0 auto", overflowX: "auto" }}>
           <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse", background: T.white, borderRadius: 20, overflow: "hidden", border: `1px solid ${T.line}` }}>
             <thead>
               <tr>
@@ -1868,7 +1926,7 @@ function Pricing({ setPage }) {
               {groups.map((g, gi) => (
                 <React.Fragment key={g.label}>
                   <tr>
-                    <td colSpan={4} style={{
+                    <td colSpan={3} style={{
                       padding: "16px 24px 8px",
                       fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, letterSpacing: 0.8, textTransform: "uppercase",
                       color: T.amberDeep, background: T.white, borderTop: gi === 0 ? "none" : `1px solid ${T.line}`,
@@ -1881,14 +1939,11 @@ function Pricing({ setPage }) {
                       <td style={{ padding: "12px 24px", fontFamily: FONT_BODY, fontSize: 14.5, color: T.ink, borderTop: `1px solid ${T.line}` }}>
                         {r.label}
                       </td>
-                      <td style={{ textAlign: "center", padding: "12px 16px", borderTop: `1px solid ${T.line}` }}>
-                        <Mark state={r.basic} highlight={false} />
-                      </td>
                       <td style={{ textAlign: "center", padding: "12px 16px", background: "rgba(28,79,71,0.04)", borderTop: `1px solid ${T.line}` }}>
                         <Mark state={r.pro} highlight={false} />
                       </td>
                       <td style={{ textAlign: "center", padding: "12px 16px", borderTop: `1px solid ${T.line}` }}>
-                        <Mark state={r.enterprise} highlight={false} />
+                        <Mark state={r.business} highlight={false} />
                       </td>
                     </tr>
                   ))}
@@ -1944,7 +1999,7 @@ function Pricing({ setPage }) {
         </div>
 
         <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: T.muted, textAlign: "center", maxWidth: 520, margin: "24px auto 0" }}>
-          Not sure which tier fits? Book a 15-minute demo and we'll walk through the right setup for your team.
+          Not sure which fits? Book a 15-minute demo and we'll walk through the right setup for your business.
         </p>
       </section>
     </div>
@@ -1954,30 +2009,55 @@ function Pricing({ setPage }) {
 /* ============================================================
    ABOUT PAGE
    ============================================================ */
-function About() {
+const TEAM = [
+  { name: "Cody", role: "Founder & CEO", line: "Built the CalmCall app, the AI receptionist and this website. A background in sales, from IT recruitment to private jet broking." },
+  { name: "Jordon Doherty", role: "Co-founder & COO", line: "Runs marketing and operations, and looks after businesses across the Midlands." },
+  { name: "Jordan Hodges", role: "Account Manager & Business Development", line: "Sets up and looks after CalmCall customers, starting in Sheffield." },
+];
+
+function About({ setPage }) {
   return (
     <div>
-      <section style={{ padding: "80px 28px 60px", background: T.porcelain, textAlign: "center" }}>
+      <section style={{ padding: "80px 28px 48px", background: T.porcelain, textAlign: "center" }}>
         <p style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: T.amberDeep, marginBottom: 16 }}>About CalmCall</p>
-        <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(32px, 4.5vw, 48px)", fontWeight: 600, color: T.charcoal, maxWidth: 700, margin: "0 auto 20px", lineHeight: 1.15 }}>
-          Built by people who understand a ringing phone is a business opportunity.
+        <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(32px, 4.5vw, 48px)", fontWeight: 600, color: T.charcoal, maxWidth: 760, margin: "0 auto 20px", lineHeight: 1.15 }}>
+          We spend our days on the phone with UK trades. That's where CalmCall came from.
         </h1>
       </section>
-
-      <section style={{ padding: "20px 28px 100px", background: T.porcelain }}>
+      <section style={{ padding: "8px 28px 72px", background: T.porcelain }}>
         <div style={{ maxWidth: 720, margin: "0 auto" }}>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 17, lineHeight: 1.8, color: T.ink, marginBottom: 24 }}>
-            CalmCall started with a simple observation: tradespeople lose real money every single day, not because they aren't good at their jobs, but because they're too busy doing them to answer the phone.
-          </p>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 17, lineHeight: 1.8, color: T.ink, marginBottom: 24 }}>
-            Voicemail doesn't fix that. Most callers hang up rather than leave a message, and by the time you're free to call back, they've already found someone else. We built CalmCall to close that gap — instantly, personally, and without adding another complicated system to your day.
-          </p>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 17, lineHeight: 1.8, color: T.ink, marginBottom: 24 }}>
-            The product is deliberately simple to start: when you miss a call, CalmCall greets the customer in your own voice, captures what they need, and tells you immediately — so you can call back informed, not guessing.
-          </p>
-          <p style={{ fontFamily: FONT_BODY, fontSize: 17, lineHeight: 1.8, color: T.ink }}>
-            We're starting with mechanics, plumbers, electricians, locksmiths, jewellers, beauticians and the wide range of service businesses who feel this problem every week — and building toward becoming the calm, reliable operating system every small business runs on.
-          </p>
+          {[
+            "CalmCall started with something we kept hearing: good tradespeople lose real money every week, not because they're bad at their jobs, but because they're too busy doing them to answer the phone.",
+            "Voicemail doesn't fix that. Most callers hang up rather than leave a message, and by the time you're free to ring back, they've found someone else. So we built something that picks up, sounds like you, books the work in and tells the customer what happens next.",
+            "Every feature in the app came from a conversation with a plumber, a mechanic, a barber or a salon owner. We're a small UK team, we answer our own phones, and we set every customer up personally.",
+          ].map((t, i) => (
+            <p key={i} style={{ fontFamily: FONT_BODY, fontSize: 17.5, lineHeight: 1.8, color: T.ink, margin: "0 0 24px" }}>{t}</p>
+          ))}
+        </div>
+      </section>
+      <section style={{ padding: "80px 28px", background: T.white }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <H2>The team</H2>
+          <div className="three-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, marginTop: 36 }}>
+            {TEAM.map(m => (
+              <div key={m.name} style={{ background: T.porcelain, borderRadius: 22, padding: "28px 26px", border: `1px solid ${T.line}` }}>
+                <div aria-hidden="true" style={{ width: 64, height: 64, borderRadius: "50%", background: T.teal, color: T.amber, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT_DISPLAY, fontSize: 24, fontWeight: 600, marginBottom: 18 }}>
+                  {m.name.split(" ").map(w => w[0]).join("")}
+                </div>
+                <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, fontWeight: 600, color: T.charcoal, margin: "0 0 4px" }}>{m.name}</h3>
+                <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: T.amberDeep, margin: "0 0 12px" }}>{m.role}</p>
+                <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.6, color: T.ink, margin: 0 }}>{m.line}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section style={{ padding: "88px 28px", background: T.teal, textAlign: "center" }}>
+        <H2 light center>Talk to the people who built it.</H2>
+        <div style={{ marginBottom: 30 }}><Lede light center>Book a 15-minute demo, or ring our AI receptionist and hear it for yourself.</Lede></div>
+        <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", alignItems: "center" }}>
+          <button onClick={() => setPage("contact")} style={{ ...btnPrimary, background: T.white, color: T.teal, fontWeight: 700 }}>Book a demo</button>
+          <CallDemo dark />
         </div>
       </section>
     </div>
@@ -1987,47 +2067,197 @@ function About() {
 /* ============================================================
    BLOG PAGE
    ============================================================ */
-function Blog() {
-  const posts = [
-    {
-      title: "Why voicemail is costing you customers",
-      excerpt: "Most callers won't leave a voicemail — they'll just call the next business on the list. Here's what the data says, and what to do about it.",
-      date: "8 Jul 2026", tag: "Insights",
-    },
-    {
-      title: "The five-minute rule: why speed to callback matters more than you think",
-      excerpt: "Contacting a lead within five minutes makes them dramatically more likely to convert. Here's how to actually hit that window.",
-      date: "2 Jul 2026", tag: "Sales",
-    },
-    {
-      title: "Running a multi-van team? Here's what you're losing without call visibility",
-      excerpt: "When you've got staff on the road, missed calls aren't just lost jobs — they're lost visibility. Here's how directors are solving it.",
-      date: "28 Jun 2026", tag: "Enterprise",
-    },
-  ];
+function Blog({ setPage }) {
   return (
     <div>
       <section style={{ padding: "80px 28px 40px", background: T.porcelain, textAlign: "center" }}>
         <p style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: T.amberDeep, marginBottom: 16 }}>The Blog</p>
         <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(32px, 4.5vw, 48px)", fontWeight: 600, color: T.charcoal, marginBottom: 16 }}>
-          Ideas on calm, control, and customers.
+          Win more of the work you're already getting.
         </h1>
+        <Lede center>Straight-talking advice on calls, bookings and customers for UK trades and service businesses.</Lede>
       </section>
       <section style={{ padding: "40px 28px 100px", background: T.porcelain }}>
         <div style={{ maxWidth: 860, margin: "0 auto", display: "grid", gap: 20 }}>
-          {posts.map(p => (
-            <div key={p.title} style={{ background: T.white, borderRadius: 20, padding: "32px 36px", border: `1px solid ${T.line}` }}>
-              <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 14 }}>
+          {BLOG_POSTS.map(p => (
+            <a key={p.slug} href={`/blog/${p.slug}`} onClick={e => { e.preventDefault(); setPage(`/blog/${p.slug}`); }} className="card-link"
+              style={{ display: "block", textDecoration: "none", background: T.white, borderRadius: 20, padding: "32px 36px", border: `1px solid ${T.line}` }}>
+              <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 14, flexWrap: "wrap" }}>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: T.teal, background: T.porcelainDeep, padding: "4px 12px", borderRadius: 100 }}>{p.tag}</span>
-                <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: T.muted }}>{p.date}</span>
+                <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: T.muted }}>{p.date} &middot; {p.read}</span>
               </div>
-              <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 600, color: T.charcoal, marginBottom: 10 }}>{p.title}</h2>
-              <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: T.muted }}>{p.excerpt}</p>
-            </div>
+              <h2 style={{ fontFamily: FONT_DISPLAY, fontSize: 24, fontWeight: 600, color: T.charcoal, margin: "0 0 10px" }}>{p.title}</h2>
+              <p style={{ fontFamily: FONT_BODY, fontSize: 15, lineHeight: 1.65, color: T.muted, margin: "0 0 16px" }}>{p.excerpt}</p>
+              <span style={{ fontFamily: FONT_BODY, fontSize: 14.5, fontWeight: 600, color: T.teal }}>Read the article &rarr;</span>
+            </a>
           ))}
         </div>
       </section>
     </div>
+  );
+}
+
+function BlogPost({ slug, setPage }) {
+  const post = BLOG_POSTS.find(p => p.slug === slug);
+  if (!post) return <NotFound setPage={setPage} />;
+  return (
+    <article>
+      <header style={{ padding: "72px 28px 32px", background: T.porcelain }}>
+        <div style={{ maxWidth: 720, margin: "0 auto" }}>
+          <a href="/blog" onClick={e => { e.preventDefault(); setPage("blog"); }} style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: T.teal, textDecoration: "none" }}>&larr; All articles</a>
+          <div style={{ display: "flex", gap: 12, alignItems: "center", margin: "28px 0 16px", flexWrap: "wrap" }}>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 12, fontWeight: 700, color: T.teal, background: T.porcelainDeep, padding: "4px 12px", borderRadius: 100 }}>{post.tag}</span>
+            <span style={{ fontFamily: FONT_BODY, fontSize: 13, color: T.muted }}>{post.date} &middot; {post.read}</span>
+          </div>
+          <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(32px, 4.5vw, 46px)", fontWeight: 600, color: T.charcoal, lineHeight: 1.12, letterSpacing: -0.5, margin: 0 }}>{post.title}</h1>
+        </div>
+      </header>
+      <section style={{ padding: "16px 28px 80px", background: T.porcelain }}>
+        <div style={{ maxWidth: 720, margin: "0 auto" }}>
+          {post.body.map(([kind, text], i) => kind === "h"
+            ? <h2 key={i} style={{ fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 600, color: T.charcoal, margin: "40px 0 14px" }}>{text}</h2>
+            : <p key={i} style={{ fontFamily: FONT_BODY, fontSize: 17.5, lineHeight: 1.8, color: T.ink, margin: "0 0 22px" }}>{text}</p>
+          )}
+          <div style={{ marginTop: 44, background: T.teal, borderRadius: 22, padding: "32px 30px" }}>
+            <p style={{ fontFamily: FONT_DISPLAY, fontSize: 24, fontWeight: 600, color: T.white, margin: "0 0 10px" }}>Hear CalmCall answer a call.</p>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 15.5, lineHeight: 1.6, color: "rgba(255,255,255,0.78)", margin: "0 0 22px" }}>Ring our AI receptionist and try to book yourself in, or book a 15-minute demo set up for your business.</p>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+              <CallDemo dark />
+              <button onClick={() => setPage("contact")} style={{ ...btnPrimary, background: T.white, color: T.teal }}>Book a demo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  );
+}
+
+/* ============================================================
+   TRADE LANDING PAGES (/plumbers, /barbers ...)
+   ============================================================ */
+function CallTranscript({ lines, name }) {
+  return (
+    <div style={{ background: T.white, borderRadius: 24, border: `1px solid ${T.line}`, padding: "22px 20px", boxShadow: "0 24px 60px rgba(28,79,71,0.14)", maxWidth: 440, width: "100%", margin: "0 auto" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+        <span className="live-dot" aria-hidden="true" />
+        <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: T.muted }}>CalmCall answering for a {name}</span>
+      </div>
+      <Waveform color={T.teal} bars={30} height={30} />
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 18 }}>
+        {lines.map((l, i) => {
+          const ai = i % 2 === 0;
+          return (
+            <div key={i} className="bubble-in" style={{ animationDelay: `${0.3 + i * 0.9}s`, alignSelf: ai ? "flex-start" : "flex-end", maxWidth: "88%", background: ai ? T.porcelainDeep : T.teal, color: ai ? T.charcoal : T.white, borderRadius: ai ? "16px 16px 16px 4px" : "16px 16px 4px 16px", padding: "11px 14px", fontFamily: FONT_BODY, fontSize: 14, lineHeight: 1.5 }}>
+              <span style={{ display: "block", fontSize: 11, fontWeight: 700, opacity: 0.6, marginBottom: 3 }}>{ai ? "CalmCall" : "Customer"}</span>
+              {l}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function TradePage({ slug, setPage }) {
+  const t = TRADE_PAGES.find(x => x.slug === slug);
+  if (!t) return <NotFound setPage={setPage} />;
+  return (
+    <div>
+      <section className="hero-section" style={{ background: `linear-gradient(180deg, ${T.porcelain} 0%, ${T.porcelainDeep} 100%)`, padding: "72px 28px 72px" }}>
+        <div className="hero-grid" style={{ maxWidth: 1180, margin: "0 auto", display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 56, alignItems: "center" }}>
+          <div className="hero-copy">
+            <p style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: T.amberDeep, margin: "0 0 16px" }}>CalmCall for {t.name.toLowerCase()}</p>
+            <h1 style={{ fontFamily: FONT_DISPLAY, fontSize: "clamp(38px, 5vw, 60px)", lineHeight: 1.05, fontWeight: 600, color: T.charcoal, letterSpacing: -1.2, margin: "0 0 22px" }}>{t.headline}</h1>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 18, lineHeight: 1.6, color: T.ink, maxWidth: 540, margin: "0 0 30px" }}>{t.sub}</p>
+            <LiveCallCard />
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 26 }}>
+              <button onClick={() => setPage("contact")} style={btnPrimary}>Book a demo</button>
+              <a href="#app" style={{ ...btnGhost, textDecoration: "none", display: "inline-block" }}>See the app</a>
+            </div>
+          </div>
+          <div className="hero-phone">
+            {t.photo ? (
+              <div style={{ position: "relative", maxWidth: 460, margin: "0 auto" }}>
+                <img src={t.photo} alt={t.photoAlt} style={{ display: "block", width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: 24, boxShadow: "0 30px 60px rgba(0,0,0,0.22)" }} />
+                <div className="photo-card photo-card-bottom" style={{ position: "absolute", bottom: 24, right: -24, background: T.white, borderRadius: 16, padding: "14px 16px", boxShadow: "0 14px 34px rgba(0,0,0,0.22)", maxWidth: 260 }}>
+                  <p style={{ fontFamily: FONT_BODY, fontSize: 11.5, fontWeight: 700, color: T.teal, margin: "0 0 3px" }}>Answered by CalmCall</p>
+                  <p style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 600, color: T.charcoal, margin: 0, lineHeight: 1.35 }}>{t.pains[0][0]}. Customer texted.</p>
+                </div>
+              </div>
+            ) : <CallTranscript lines={t.call} name={t.single} />}
+          </div>
+        </div>
+      </section>
+
+      <section style={{ padding: "88px 28px", background: T.white }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <H2>Built around how {t.name.toLowerCase()} actually work.</H2>
+          <div className="eco-grid three-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 28, marginTop: 40 }}>
+            {t.pains.map(([title, desc]) => (
+              <div key={title} style={{ borderTop: `2px solid ${T.tealBright}`, paddingTop: 22 }}>
+                <h3 style={{ fontFamily: FONT_DISPLAY, fontSize: 21, fontWeight: 600, color: T.teal, margin: "0 0 8px" }}>{title}</h3>
+                <p style={{ fontFamily: FONT_BODY, fontSize: 15.5, lineHeight: 1.6, color: T.ink, margin: 0 }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {t.photo && (
+        <section style={{ padding: "88px 28px", background: T.teal }}>
+          <div className="split-grid" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "center" }}>
+            <div>
+              <H2 light>Here's how a call goes.</H2>
+              <Lede light>It answers like your assistant, takes the details, books the slot and texts the customer. You get the summary on your phone. Ring {DEMO_NUMBER} to hear it for yourself.</Lede>
+            </div>
+            <CallTranscript lines={t.call} name={t.single} />
+          </div>
+        </section>
+      )}
+
+      <section id="app" style={{ padding: "88px 28px", background: T.porcelain }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto", textAlign: "center" }}>
+          <H2 center>Tap through the app your team would use.</H2>
+          <div style={{ marginBottom: 36 }}><Lede center>A live, working example, not a screenshot.</Lede></div>
+          <InteractivePhone kind={t.demoKind} />
+        </div>
+      </section>
+
+      <section style={{ padding: "88px 28px", background: T.white }}>
+        <div className="split-grid" style={{ maxWidth: 1080, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "center" }}>
+          <div>
+            <H2>What are missed calls costing you?</H2>
+            <Lede>Move the sliders to match your {t.single === "salon" ? "salon" : "business"}. Most owners are surprised.</Lede>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 16, color: T.ink, margin: "26px 0 0" }}>
+              CalmCall Pro is <strong style={{ color: T.teal }}>{PRO_PRICE}/month</strong>, flat. No minute caps.
+            </p>
+          </div>
+          <MissedCallWidget />
+        </div>
+      </section>
+
+      <section style={{ padding: "96px 28px", background: T.teal, textAlign: "center" }}>
+        <H2 light center>See it set up for your business.</H2>
+        <div style={{ marginBottom: 32 }}><Lede light center>A 15-minute demo with your services, your prices and your voice. No pressure, no jargon.</Lede></div>
+        <button onClick={() => setPage("contact")} style={{ ...btnPrimary, background: T.white, color: T.teal, fontWeight: 700 }}>Book a demo</button>
+        <p style={{ fontFamily: FONT_BODY, fontSize: 14, color: "rgba(255,255,255,0.65)", margin: "40px 0 12px" }}>CalmCall also works for</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", maxWidth: 760, margin: "0 auto" }}>
+          {TRADE_PAGES.filter(x => x.slug !== t.slug).map(x => (
+            <a key={x.slug} href={`/${x.slug}`} onClick={e => { e.preventDefault(); setPage(`/${x.slug}`); }} style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 600, color: T.white, border: "1px solid rgba(255,255,255,0.3)", borderRadius: 100, padding: "8px 16px", textDecoration: "none" }}>{x.name}</a>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function NotFound({ setPage }) {
+  return (
+    <section style={{ padding: "120px 28px", background: T.porcelain, textAlign: "center" }}>
+      <H2 center>That page has gone to voicemail.</H2>
+      <div style={{ marginBottom: 28 }}><Lede center>We couldn't find what you were after.</Lede></div>
+      <button onClick={() => setPage("home")} style={btnPrimary}>Back to the homepage</button>
+    </section>
   );
 }
 
@@ -2138,44 +2368,100 @@ function Contact() {
    ROOT APP
    ============================================================ */
 const PAGE_PATHS = { home: "/", try: "/try", pricing: "/pricing", about: "/about", blog: "/blog", contact: "/contact" };
+const DEFAULT_DESC = "CalmCall answers your calls in your own voice, books jobs and appointments, texts customers and lets them track you to the door. For UK trades, barbers, salons and tattoo studios.";
 
-function pathToPage(pathname) {
-  const clean = pathname.replace(/\/+$/, "") || "/";
+export function resolvePath(pathname) {
+  const clean = (pathname || "/").replace(/\/+$/, "") || "/";
   const found = Object.entries(PAGE_PATHS).find(([, p]) => p === clean);
-  return found ? found[0] : "home";
+  if (found) return { page: found[0], slug: null, path: clean };
+  const post = clean.match(/^\/blog\/([a-z0-9-]+)$/);
+  if (post && BLOG_POSTS.some(p => p.slug === post[1])) return { page: "post", slug: post[1], path: clean };
+  const trade = TRADE_PAGES.find(t => `/${t.slug}` === clean);
+  if (trade) return { page: "trade", slug: trade.slug, path: clean };
+  return { page: "notfound", slug: null, path: clean };
 }
 
-export default function App() {
-  const [page, setPageState] = useState(() => pathToPage(window.location.pathname));
+/* Per-page <title> and description: used in the browser and by the prerender script. */
+export function pageMeta(pathname) {
+  const r = resolvePath(pathname);
+  const m = {
+    home: ["CalmCall | The AI receptionist for UK trades, barbers and salons", DEFAULT_DESC],
+    try: ["Try the CalmCall app | Live interactive demo", "Tap through a live, working CalmCall app for trades, appointment businesses and enquiry-led businesses."],
+    pricing: ["Pricing | CalmCall", `CalmCall Pro is ${PRO_PRICE} a month, flat, with no minute caps. CalmCall Business is priced to your team.`],
+    about: ["About CalmCall | The team behind the AI receptionist", "CalmCall is a small UK team building the AI receptionist and booking app for trades and service businesses."],
+    blog: ["Blog | CalmCall", "Straight-talking advice on calls, bookings and customers for UK trades and service businesses."],
+    contact: ["Book a demo | CalmCall", "Book a 15-minute CalmCall demo set up with your trade, your prices and your voice."],
+    notfound: ["Page not found | CalmCall", DEFAULT_DESC],
+  };
+  if (r.page === "post") {
+    const p = BLOG_POSTS.find(x => x.slug === r.slug);
+    return { title: `${p.title} | CalmCall`, description: p.excerpt, path: r.path, page: r.page };
+  }
+  if (r.page === "trade") {
+    const t = TRADE_PAGES.find(x => x.slug === r.slug);
+    return { title: `AI receptionist for ${t.name.toLowerCase()} | CalmCall`, description: t.sub, path: r.path, page: r.page };
+  }
+  const [title, description] = m[r.page];
+  return { title, description, path: r.path, page: r.page };
+}
+export const ALL_PATHS = [...Object.values(PAGE_PATHS), ...TRADE_PAGES.map(t => `/${t.slug}`), ...BLOG_POSTS.map(p => `/blog/${p.slug}`)];
 
-  // Keep the URL and browser history in sync with the current page, so the
-  // back/forward buttons work between pages instead of just changing state.
-  const setPage = (id) => {
-    setPageState(id);
-    const path = PAGE_PATHS[id] || "/";
-    if (window.location.pathname !== path) {
-      window.history.pushState({ page: id }, "", path);
-    }
+/* Fade sections in as they scroll into view (skipped for reduced motion). */
+function useReveal(key) {
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = Array.from(document.querySelectorAll("main section")).slice(1);
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("reveal-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) return;
+      el.classList.add("reveal"); io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [key]);
+}
+
+export default function App({ initialPath }) {
+  const [route, setRoute] = useState(() => resolvePath(initialPath || window.location.pathname));
+
+  // setPage takes a page id ("pricing") or a path ("/plumbers"). Keeps the URL
+  // and browser history in sync so back/forward work between pages.
+  const setPage = (idOrPath) => {
+    const path = idOrPath.startsWith("/") ? idOrPath : (PAGE_PATHS[idOrPath] || "/");
+    setRoute(resolvePath(path));
+    if (window.location.pathname !== path) window.history.pushState({}, "", path);
   };
 
   useEffect(() => {
-    // Make sure the very first history entry carries page info too.
-    window.history.replaceState({ page }, "", PAGE_PATHS[page] || "/");
-    const onPopState = () => setPageState(pathToPage(window.location.pathname));
+    const onPopState = () => setRoute(resolvePath(window.location.pathname));
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => { window.scrollTo(0, 0); }, [page]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const meta = pageMeta(route.path);
+    document.title = meta.title;
+    const d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute("content", meta.description);
+  }, [route.path]);
 
+  useReveal(route.path);
+
+  const page = route.page;
   const renderPage = () => {
     switch (page) {
       case "try": return <TryDemo setPage={setPage} />;
       case "pricing": return <Pricing setPage={setPage} />;
-      case "about": return <About />;
-      case "blog": return <Blog />;
+      case "about": return <About setPage={setPage} />;
+      case "blog": return <Blog setPage={setPage} />;
+      case "post": return <BlogPost slug={route.slug} setPage={setPage} />;
+      case "trade": return <TradePage slug={route.slug} setPage={setPage} />;
       case "contact": return <Contact />;
+      case "notfound": return <NotFound setPage={setPage} />;
       default: return <Home setPage={setPage} />;
     }
   };
@@ -2186,8 +2472,9 @@ export default function App() {
       <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       <AnnouncementBanner />
       <Nav page={page} setPage={setPage} />
-      {renderPage()}
+      <main>{renderPage()}</main>
       <Footer setPage={setPage} />
+      <MobileActionBar setPage={setPage} />
       <style>{`
         * { box-sizing: border-box; }
         body { margin: 0; }
@@ -2209,6 +2496,10 @@ export default function App() {
           .photo-card-bottom { right: -8px !important; bottom: 16px !important; }
           .trydemo-features-grid { grid-template-columns: 1fr !important; }
           .nav-desktop { display: none !important; }
+          .hero-copy { order: -1; }
+          .three-grid { grid-template-columns: 1fr !important; }
+          .mobile-action-bar { display: flex !important; }
+          footer { padding-bottom: 110px !important; }
           .nav-burger { display: block !important; }
           .pricing-table-desktop { display: none !important; }
           .pricing-table-mobile { display: block !important; }
@@ -2216,6 +2507,20 @@ export default function App() {
         @media (max-width: 480px) {
           .proof-list { grid-template-columns: 1fr !important; }
         }
+        .mobile-action-bar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 300; gap: 10px; padding: 8px; border-radius: 100px; background: rgba(26,31,38,0.94); backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+        .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #2FB67C; display: inline-block; flex-shrink: 0; box-shadow: 0 0 0 0 rgba(47,182,124,0.6); animation: livePulse 2s infinite; }
+        @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(47,182,124,0.55); } 70% { box-shadow: 0 0 0 9px rgba(47,182,124,0); } 100% { box-shadow: 0 0 0 0 rgba(47,182,124,0); } }
+        .ring-pulse { animation: ringPulse 2.4s infinite; }
+        @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(232,163,61,0.6); } 70% { box-shadow: 0 0 0 16px rgba(232,163,61,0); } 100% { box-shadow: 0 0 0 0 rgba(232,163,61,0); } }
+        .live-call-card { transition: transform .2s ease, box-shadow .2s ease; }
+        .live-call-card:hover { transform: translateY(-2px); box-shadow: 0 26px 54px rgba(26,31,38,0.3) !important; }
+        .card-link { transition: transform .2s ease, box-shadow .2s ease; }
+        .card-link:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(28,79,71,0.10); }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.reveal-in { opacity: 1; transform: none; }
+        .bubble-in { opacity: 0; animation: bubbleIn .5s ease forwards; }
+        @keyframes bubbleIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .live-dot, .ring-pulse { animation: none; } .bubble-in { opacity: 1; animation: none; } }
         .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         .faq summary::-webkit-details-marker { display: none; }
         .faq[open] .faq-icon { transform: rotate(45deg); }
